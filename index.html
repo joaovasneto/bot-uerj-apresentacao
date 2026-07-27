@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apresentação: Como Criei o Bot UERJ IA Hackathon</title>
+    <title>Apresentação: Como Criei o Bot UERJ IA Hackathon 2026</title>
     <style>
         :root {
             --primary: #1e3a8a;
@@ -12,6 +12,7 @@
             --text-color: #334155;
             --card-bg: #ffffff;
             --border-color: #e2e8f0;
+            --accent-green: #059669;
         }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -46,6 +47,10 @@
             padding-bottom: 8px;
             margin-top: 40px;
         }
+        h3 {
+            color: var(--primary);
+            margin-top: 25px;
+        }
         .step-box {
             background: #f1f5f9;
             border-left: 5px solid var(--secondary);
@@ -60,7 +65,17 @@
             border: 1px solid #bfdbfe;
             margin-top: 20px;
         }
-        ul {
+        .code-block {
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        ul, ol {
             padding-left: 20px;
         }
         li {
@@ -84,71 +99,92 @@
             font-size: 0.9em;
             color: #94a3b8;
         }
-        code {
-            background: #e2e8f0;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: monospace;
-        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h1>🤖 Como Criei o Bot UERJ IA Hackathon 2026</h1>
-    <div class="subtitle">De Leigo a Criador: Jornada Prática com Inteligência Artificial e Documentação Colaborativa</div>
+    <div class="subtitle">Guia Prático para Apresentação em Sala: Saindo do Zero à Criação com Inteligência Artificial</div>
 
+    <!-- SEÇÃO 1 -->
     <h2>1. O Ponto de Partida: Saindo do Zero</h2>
     <div class="step-box">
         <p><strong>Contexto Inicial:</strong> Partindo do zero (sendo totalmente leigo em relação à dinâmica de um hackathon), o projeto foi estruturado integrando as diretrizes institucionais, notas de aula e os debates estratégicos realizados pelo <strong>Grupo 3 no WhatsApp</strong>.</p>
-        <p>A arquitetura do evento baseou-se em 4 pilares essenciais discutidos no grupo: <em>Pré-evento (aquecimento), Gamificação (durante), Engajamento digital (tempo todo) e Reconhecimento (final)</em>.</p>
+        <p>Para organizar as ideias, criei um <strong>documento Word</strong> onde colei informações das aulas, fotos de slides e conversas do grupo. A arquitetura do evento baseou-se em 4 pilares essenciais:</p>
+        <ul>
+            <li><strong>Pré-evento:</strong> Aquecimento e alinhamento da turma.</li>
+            <li><strong>Gamificação:</strong> Dinâmicas aplicadas durante o processo.</li>
+            <li><strong>Engajamento digital:</strong> Interação contínua via canais de mensagens.</li>
+            <li><strong>Reconhecimento:</strong> Premiação e feedback final.</li>
+        </ul>
     </div>
 
-    <h2>2. A Metodologia e o Cronograma do Hackathon</h2>
-    <p>O desenvolvimento e a aplicação seguiram o modelo de maratona dividida em etapas estruturadas:</p>
+    <!-- SEÇÃO 2 -->
+    <h2>2. Metodologia e Cronograma do Hackathon</h2>
+    <p>O desenvolvimento seguiu o modelo de maratona estruturada em etapas:</p>
     <ul>
-        <li><strong>Dia 1 (Do Caos à Ideia):</strong> Abertura, sorteio de temas, brainstorming, validação de problemas reais e desenho do fluxo da solução.</li>
+        <li><strong>Dia 1 (Do Caos à Ideia):</strong> Abertura, sorteio de temas, <em>brainstorming</em>, validação de problemas reais e desenho do fluxo da solução.</li>
         <li><strong>Dia 2 (Do Protótipo ao Pitch):</strong> Finalização do protótipo, mentoria expressa com ajustes e a apresentação final (Pitch de 3 minutos para a banca).</li>
         <li><strong>Documentação e Governança:</strong> Criação de regulamento oficial, guias de premiação, manual do participante e o sistema de moedas de engajamento (<em>Integracoins</em>).</li>
     </ul>
 
-    <h2>3. O Tema Base Utilizado no Co-Piloto</h2>
-    <div class="highlight">
-        <p>Para testar e alimentar a inteligência do bot, utilizamos o seguinte tema estruturado em sala:</p>
-        <blockquote>
-            "Incentivar o poder público, a indústria e a população a reciclarem embalagens cartonadas (caixas de leite, creme de leite e leite condensado) que contêm plástico e película interna de alumínio. O processo técnico consiste em construir um 'Hydrapulper' (liquidificador gigante) para triturar as embalagens com água até virar pasta e usar decantação para separar as fases de densidade: celulose (papelão), plástico e alumínio purificados. O ecossistema econômico terá incentivos: desconto direto no caixa dos supermercados ao comprar novos produtos da indústria para a população e abatimento no imposto estadual (ICMS) e municipal para indústrias que financiarem as usinas de reciclagem locais."
-        </blockquote>
+    <!-- SEÇÃO 3 -->
+    <h2>3. Passo a Passo: Criando o Bot no Hugging Face</h2>
+    <p>Como a maioria das plataformas de IA possui lógicas parecidas, escolhi o <strong>Hugging Face</strong> pelo seu ecossistema robusto e gratuito. Veja os passos que segui:</p>
+    
+    <ol>
+        <li><strong>Criação da Conta:</strong> Acessei <a href="https://huggingface.co/" target="_blank">huggingface.co</a>, cliquei em <em>Sign Up</em> e criei minha conta gratuita com e-mail e senha.</li>
+        <li><strong>Criação de um "Space":</strong> No menu superior, fui em <em>New Space</em>, dei um nome para o projeto, escolhi o SDK (como Gradio ou Streamlit em Python) e configurei a visibilidade como <strong>Public</strong>.</li>
+        <li><strong>Auxílio das IAs na Construção:</strong> Utilizei o Gemini como co-piloto. Alimentei a IA com o meu documento Word e as conversas do WhatsApp para que ela me ajudasse a escrever o código Python e estruturar a interface do bot passo a passo, sem precisar saber programar do zero.</li>
+    </ol>
+
+    <!-- SEÇÃO 4 -->
+    <h2>4. Estrutura dos Campos do Bot UERJ IA Hackathon 2026</h2>
+    <p>Com a orientação da IA, projetei a interface para atender exatamente às necessidades pedagógicas e operacionais da aula. Os campos oficiais criados no bot são:</p>
+    
+    <div class="code-block">
+🎓 Workspace de Startups & Hackathons (UERJ)<br>
+🚀 1. Co-Piloto de MVP | 🧠 2. Mentor Silicon Valley | 🎨 3. Protótipo do Site<br>
+------------------------------------------------------------<br>
+• Tema Base ou Desafio do Hackathon / Idioma / Preencher Tudo com IA<br>
+• Status do Planejamento de IA<br>
+• Nome Estratégico do Projeto<br>
+• Problema Encontrado<br>
+• Objetivo MVP<br>
+• Público-alvo / Beneficiados<br>
+💾 Salvar e Atualizar Todos os Campos no Banco de Dados<br>
+📊 Painel de Logs<br>
+📋 Verificar Campos Pendentes e 🎓 Compilar Relatório de Pitch
     </div>
 
-    <h2>4. Construindo o Bot com Auxílio da Inteligência Artificial</h2>
+    <!-- SEÇÃO 5 -->
+    <h2>5. Compartilhamento Seguro com o Grupo 3</h2>
     <div class="step-box">
-        <ul>
-            <li><strong>O Papel do Gemini:</strong> Atuou como co-piloto principal para traduzir os materiais do Word, as fotos de slides e as conversas de WhatsApp em um código funcional.</li>
-            <li><strong>Campos do Bot no Hugging Face:</strong> A IA orientou a estruturação visual e lógica da interface, dividindo o painel em abas limpas e objetivas (como <em>1. Co-Piloto de MVP</em>, <i>2. Mentor Silicon Valley</i> e <em>3. Protótipo do Site</em>).</li>
-            <li><strong>Compartilhamento Seguro:</strong> O bot foi configurado para permitir o uso colaborativo pelos colegas do Grupo 3 sem expor dados confidenciais ou violar a propriedade intelectual do projeto.</li>
-        </ul>
+        <p><strong>Como testar sem riscos:</strong> Configurei o Space como público apenas para leitura/uso. Isso permitiu que todos os colegas do <strong>Grupo 3 no WhatsApp</strong> pudessem acessar o link, testar o bot e utilizá-lo livremente pelo navegador, <strong>sem ter permissão de edição</strong>. Dessa forma, garanto o uso coletivo e colaborativo sem correr o risco de alguém alterar ou violar o código original do projeto.</p>
     </div>
 
-    <h2>5. Alternativas Gratuitas de Hospedagem (Além do Hugging Face)</h2>
-    <p>O Hugging Face não é a única alternativa para colocar um bot ou aplicação na nuvem de forma gratuita. Outras opções viáveis incluem:</p>
+    <!-- SEÇÃO 6 -->
+    <h2>6. Alternativas Gratuitas de Hospedagem em Nuvem</h2>
+    <p>Vale ressaltar que o Hugging Face não é a única alternativa para colocar um bot ou aplicação na nuvem de forma gratuita. Se você programou seu bot (em Python, Node.js, etc.) e não quer deixá-lo rodando na sua máquina, existem excelentes opções:</p>
     
     <div class="grid-platforms">
         <div class="platform-card">
             <h3>Discloud</h3>
-            <p>Plataforma muito utilizada no Brasil para hospedar bots (como Discord e Telegram) de forma gratuita ou barata através de arquivos de configuração.</p>
+            <p>Plataforma muito usada no Brasil para hospedar bots (como Discord e Telegram) de forma gratuita ou barata. Você envia os arquivos do código com um arquivo de configuração e o bot fica online 24h.</p>
         </div>
         <div class="platform-card">
             <h3>Square Cloud</h3>
-            <p>Serviço alternativo focado em hospedagem de bots e aplicações na nuvem, oferecendo suporte a camadas gratuitas para desenvolvedores.</p>
+            <p>Outro serviço focado em hospedagem de bots e aplicações na nuvem com suporte a planos gratuitos para desenvolvedores.</p>
         </div>
         <div class="platform-card">
             <h3>Plataformas Serverless (Render, Fly.io, Google Cloud Run)</h3>
-            <p>Permitem enviar o código próprio (Python, Node.js) para rodar na nuvem sem precisar manter o computador pessoal ligado.</p>
+            <p>Oferecem camadas gratuitas onde você envia o código do seu bot para rodar na nuvem de forma automatizada, sem precisar manter o computador ligado.</p>
         </div>
     </div>
 
     <div class="footer">
-        Apresentação desenvolvida para a turma do Hackathon UERJ 2026.
+        Apresentação desenvolvida para a turma do Hackathon UERJ 2026. Feito com GitHub Pages & IA.
     </div>
 </div>
 
