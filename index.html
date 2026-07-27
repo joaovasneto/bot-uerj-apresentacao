@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apresentação: Como Criei o Bot UERJ IA Hackathon 2026</title>
+    <title>Workspace de Startups & Hackathons (UERJ)</title>
     <style>
         :root {
             --primary: #1e3a8a;
@@ -11,8 +11,8 @@
             --bg-color: #f8fafc;
             --text-color: #334155;
             --card-bg: #ffffff;
-            --border-color: #e2e8f0;
-            --accent-green: #059669;
+            --border-color: #cbd5e1;
+            --accent: #0f172a;
         }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -23,17 +23,18 @@
             line-height: 1.6;
         }
         .container {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: auto;
             background: var(--card-bg);
             padding: 40px;
             border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
         }
         h1 {
             color: var(--primary);
             text-align: center;
             margin-bottom: 5px;
+            font-size: 2.2em;
         }
         .subtitle {
             text-align: center;
@@ -47,43 +48,78 @@
             padding-bottom: 8px;
             margin-top: 40px;
         }
-        h3 {
+        /* Barra de Botões do Bot Simulada */
+        .bot-nav-bar {
+            display: flex;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-color);
+        }
+        .bot-btn {
+            background: #ffffff;
+            border: 1px solid var(--secondary);
             color: var(--primary);
-            margin-top: 25px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .bot-btn:hover {
+            background: var(--secondary);
+            color: white;
         }
         .step-box {
-            background: #f1f5f9;
+            background: #f8fafc;
             border-left: 5px solid var(--secondary);
             padding: 20px;
             margin: 20px 0;
             border-radius: 0 8px 8px 0;
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
         }
-        .highlight {
-            background: #eff6ff;
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #bfdbfe;
+        .fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
             margin-top: 20px;
         }
-        .code-block {
-            background: #0f172a;
-            color: #38bdf8;
+        .field-card {
+            background: #f1f5f9;
             padding: 15px;
             border-radius: 8px;
-            font-family: monospace;
-            font-size: 0.95em;
-            overflow-x: auto;
-            margin: 15px 0;
+            border: 1px solid var(--border-color);
         }
-        ul, ol {
-            padding-left: 20px;
+        .field-card strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
         }
-        li {
-            margin-bottom: 10px;
+        .image-preview-section {
+            background: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 30px 0;
+            border: 2px dashed var(--secondary);
+        }
+        .image-preview-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 10px;
         }
         .grid-platforms {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
             margin-top: 20px;
         }
@@ -104,69 +140,105 @@
 <body>
 
 <div class="container">
-    <h1>🤖 Como Criei o Bot UERJ IA Hackathon 2026</h1>
-    <div class="subtitle">Guia Prático para Apresentação em Sala: Saindo do Zero à Criação com Inteligência Artificial</div>
+    <h1>🎓 Workspace de Startups & Hackathons (UERJ)</h1>
+    <div class="subtitle">Apresentação Oficial: Como Criei o Bot UERJ IA Hackathon 2026 do Zero</div>
 
-    <!-- SEÇÃO 1 -->
-    <h2>1. O Ponto de Partida: Saindo do Zero</h2>
-    <div class="step-box">
-        <p><strong>Contexto Inicial:</strong> Partindo do zero (sendo totalmente leigo em relação à dinâmica de um hackathon), o projeto foi estruturado integrando as diretrizes institucionais, notas de aula e os debates estratégicos realizados pelo <strong>Grupo 3 no WhatsApp</strong>.</p>
-        <p>Para organizar as ideias, criei um <strong>documento Word</strong> onde colei informações das aulas, fotos de slides e conversas do grupo. A arquitetura do evento baseou-se em 4 pilares essenciais:</p>
-        <ul>
-            <li><strong>Pré-evento:</strong> Aquecimento e alinhamento da turma.</li>
-            <li><strong>Gamificação:</strong> Dinâmicas aplicadas durante o processo.</li>
-            <li><strong>Engajamento digital:</strong> Interação contínua via canais de mensagens.</li>
-            <li><strong>Reconhecimento:</strong> Premiação e feedback final.</li>
-        </ul>
+    <!-- Barra de navegação interativa simulando o Bot -->
+    <div class="bot-nav-bar">
+        <a href="#mvp" class="bot-btn">🚀 1. Co-Piloto de MVP</a>
+        <a href="#mentor" class="bot-btn">🧠 2. Mentor Silicon Valley</a>
+        <a href="#prototipo" class="bot-btn">🎨 3. Protótipo do Site</a>
+        <a href="#campos" class="bot-btn">⚙️ Estrutura de Campos</a>
+        <a href="#hospedagem" class="bot-btn">☁️ Alternativas Cloud</a>
     </div>
 
-    <!-- SEÇÃO 2 -->
+    <!-- SEÇÃO 1: PONTO DE PARTIDA -->
+    <h2>1. O Ponto de Partida: Saindo do Zero (Visão Leiga)</h2>
+    <div class="step-box">
+        <p><strong>Contexto Inicial:</strong> Partindo do zero, sendo totalmente leigo em relação à dinâmica de um hackathon, o projeto foi estruturado integrando as diretrizes institucionais, notas de aula e os debates estratégicos realizados pelo <strong>Grupo 3 no WhatsApp</strong>.</p>
+        <p><strong>Os 4 Pilares da Arquitetura do Evento:</strong></p>
+        <ul>
+            <li><strong>Pré-evento:</strong> Aquecimento, alinhamento e preparação mental da equipe.</li>
+            <li><strong>Gamificação:</strong> Dinâmicas aplicadas durante o processo para manter o foco e engajamento.</li>
+            <li><strong>Engajamento digital:</strong> Troca contínua de ideias e feedbacks via canais de mensagens (WhatsApp).</li>
+            <li><strong>Reconhecimento:</strong> Premiação, validação e feedback final da banca.</li>
+        </ul>
+        <p><em>Metodologia de Apoio:</em> Criei um documento Word centralizando informações de aulas, fotos de slides e conversas do grupo. A partir daí, utilizei IAs como co-piloto para traduzir todo esse material em código e estrutura funcional.</p>
+    </div>
+
+    <!-- SEÇÃO 2: CRONOGRAMA -->
     <h2>2. Metodologia e Cronograma do Hackathon</h2>
-    <p>O desenvolvimento seguiu o modelo de maratona estruturada em etapas:</p>
+    <p>O desenvolvimento seguiu o modelo de maratona dividida em etapas estruturadas:</p>
     <ul>
-        <li><strong>Dia 1 (Do Caos à Ideia):</strong> Abertura, sorteio de temas, <em>brainstorming</em>, validação de problemas reais e desenho do fluxo da solução.</li>
-        <li><strong>Dia 2 (Do Protótipo ao Pitch):</strong> Finalização do protótipo, mentoria expressa com ajustes e a apresentação final (Pitch de 3 minutos para a banca).</li>
+        <li><strong>Dia 1 (Do Caos à Ideia):</strong> Abertura do evento, sorteio de temas, <em>brainstorming</em>, validação de problemas reais e desenho do fluxo da solução.</li>
+        <li><strong>Dia 2 (Do Protótipo ao Pitch):</strong> Finalização do protótipo, mentoria expressa com ajustes práticos e a apresentação final (Pitch de 3 minutos para a banca avaliadora).</li>
         <li><strong>Documentação e Governança:</strong> Criação de regulamento oficial, guias de premiação, manual do participante e o sistema de moedas de engajamento (<em>Integracoins</em>).</li>
     </ul>
 
-    <!-- SEÇÃO 3 -->
-    <h2>3. Passo a Passo: Criando o Bot no Hugging Face</h2>
-    <p>Como a maioria das plataformas de IA possui lógicas parecidas, escolhi o <strong>Hugging Face</strong> pelo seu ecossistema robusto e gratuito. Veja os passos que segui:</p>
+    <!-- SEÇÃO 3: O BOT NO HUGGING FACE E SEUS CAMPOS -->
+    <h2 id="campos">3. Estrutura e Lógica do Bot UERJ IA Hackathon 2026</h2>
+    <p>O bot foi construído no <strong>Hugging Face</strong> utilizando uma interface limpa em abas e campos estratégicos orientados por IA para atender perfeitamente aos requisitos acadêmicos e práticos:</p>
     
-    <ol>
-        <li><strong>Criação da Conta:</strong> Acessei <a href="https://huggingface.co/" target="_blank">huggingface.co</a>, cliquei em <em>Sign Up</em> e criei minha conta gratuita com e-mail e senha.</li>
-        <li><strong>Criação de um "Space":</strong> No menu superior, fui em <em>New Space</em>, dei um nome para o projeto, escolhi o SDK (como Gradio ou Streamlit em Python) e configurei a visibilidade como <strong>Public</strong>.</li>
-        <li><strong>Auxílio das IAs na Construção:</strong> Utilizei o Gemini como co-piloto. Alimentei a IA com o meu documento Word e as conversas do WhatsApp para que ela me ajudasse a escrever o código Python e estruturar a interface do bot passo a passo, sem precisar saber programar do zero.</li>
-    </ol>
-
-    <!-- SEÇÃO 4 -->
-    <h2>4. Estrutura dos Campos do Bot UERJ IA Hackathon 2026</h2>
-    <p>Com a orientação da IA, projetei a interface para atender exatamente às necessidades pedagógicas e operacionais da aula. Os campos oficiais criados no bot são:</p>
-    
-    <div class="code-block">
-🎓 Workspace de Startups & Hackathons (UERJ)<br>
-🚀 1. Co-Piloto de MVP | 🧠 2. Mentor Silicon Valley | 🎨 3. Protótipo do Site<br>
-------------------------------------------------------------<br>
-• Tema Base ou Desafio do Hackathon / Idioma / Preencher Tudo com IA<br>
-• Status do Planejamento de IA<br>
-• Nome Estratégico do Projeto<br>
-• Problema Encontrado<br>
-• Objetivo MVP<br>
-• Público-alvo / Beneficiados<br>
-💾 Salvar e Atualizar Todos os Campos no Banco de Dados<br>
-📊 Painel de Logs<br>
-📋 Verificar Campos Pendentes e 🎓 Compilar Relatório de Pitch
+    <div class="fields-grid">
+        <div class="field-card">
+            <strong>🚀 1. Co-Piloto de MVP</strong>
+            Dá apenas as funções essenciais para resolver o problema principal do cliente de forma direta e rápida.
+        </div>
+        <div class="field-card">
+            <strong>🧠 2. Mentor Silicon Valley</strong>
+            Assistente predefinido focado em mentorias de tecnologia inspiradas no ecossistema de inovação da Califórnia.
+        </div>
+        <div class="field-card">
+            <strong>🎨 3. Protótipo do Site</strong>
+            Gera automaticamente a estrutura visual e os arquivos do site para demonstração pública.
+        </div>
+        <div class="field-card">
+            <strong>📝 Tema Base / Desafio do Hackathon</strong>
+            Campo onde se digita a descrição oficial do projeto para ser processado e desenvolvido pela IA.
+        </div>
+        <div class="field-card">
+            <strong>🌐 Idioma & Botão IA</strong>
+            Seleção de idioma e o botão <em>"Preencher Tudo com IA"</em> que automatiza o preenchimento inteligente.
+        </div>
+        <div class="field-card">
+            <strong>📊 Status & Planejamento</strong>
+            Confirma o sucesso dos dados salvos, exibe o nome estratégico, o problema encontrado e o objetivo do MVP.
+        </div>
+        <div class="field-card">
+            <strong>🎯 Público-Alvo / Beneficiados</strong>
+            Indica claramente quem será impactado e beneficiado pela solução desenvolvida.
+        </div>
+        <div class="field-card">
+            <strong>💾 Banco de Dados & Logs</strong>
+            Salva e atualiza todos os campos inseridos, gerando um painel de logs com o histórico e dados salvos.
+        </div>
+        <div class="field-card">
+            <strong>📋 Relatório de Pitch</strong>
+            Verifica campos pendentes e compila automaticamente o relatório executivo para apresentação final.
+        </div>
     </div>
 
-    <!-- SEÇÃO 5 -->
-    <h2>5. Compartilhamento Seguro com o Grupo 3</h2>
+    <!-- SEÇÃO DA IMAGEM DO PROTÓTIPO -->
+    <div class="image-preview-section" id="prototipo">
+        <h3>🖼️ Visualização do Protótipo do Site Gerado</h3>
+        <p>A imagem abaixo demonstra o layout real do painel e do site estruturado durante a criação do projeto:</p>
+        <!-- Substitua o link abaixo pela sua imagem real hospedada ou envie no repositório se preferir -->
+        <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); display: inline-block; width: 100%;">
+            <p style="color: #64748b; font-style: italic;">[Representação visual do painel do Bot UERJ IA Hackathon integrando abas de MVP, Mentor, Campos de Desafio e Painel de Acesso Demonstrativo]</p>
+            <!-- Exemplo de tag de imagem caso queira apontar para uma imagem local enviada no GitHub -->
+            <!-- <img src="sua-imagem.png" alt="Print do Protótipo do Bot UERJ"> -->
+        </div>
+    </div>
+
+    <!-- SEÇÃO 4: COMPARTILHAMENTO SEGURO -->
+    <h2>4. Compartilhamento Seguro com o Grupo 3</h2>
     <div class="step-box">
-        <p><strong>Como testar sem riscos:</strong> Configurei o Space como público apenas para leitura/uso. Isso permitiu que todos os colegas do <strong>Grupo 3 no WhatsApp</strong> pudessem acessar o link, testar o bot e utilizá-lo livremente pelo navegador, <strong>sem ter permissão de edição</strong>. Dessa forma, garanto o uso coletivo e colaborativo sem correr o risco de alguém alterar ou violar o código original do projeto.</p>
+        <p><strong>Segurança e Colaboração:</strong> O bot foi configurado no Hugging Face como público apenas para uso e testes. Isso permitiu que todos os colegas do <strong>Grupo 3 no WhatsApp</strong> acessassem o link e utilizassem a ferramenta livremente pelo navegador, <strong>sem ter permissões de edição ou escrita</strong>. Dessa forma, garantimos o engajamento coletivo e a proteção da propriedade intelectual do código original do projeto.</p>
     </div>
 
-    <!-- SEÇÃO 6 -->
-    <h2>6. Alternativas Gratuitas de Hospedagem em Nuvem</h2>
-    <p>Vale ressaltar que o Hugging Face não é a única alternativa para colocar um bot ou aplicação na nuvem de forma gratuita. Se você programou seu bot (em Python, Node.js, etc.) e não quer deixá-lo rodando na sua máquina, existem excelentes opções:</p>
+    <!-- SEÇÃO 5: ALTERNATIVAS DE HOSPEDAGEM -->
+    <h2 id="hospedagem">5. Alternativas Gratuitas de Hospedagem em Nuvem</h2>
+    <p>Vale destacar que o Hugging Face não é a única alternativa para colocar um bot ou aplicação na nuvem de forma gratuita. Se você programou seu bot em Python ou Node.js, existem excelentes alternativas:</p>
     
     <div class="grid-platforms">
         <div class="platform-card">
